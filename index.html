@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Next Number — أرقام هواتف مميزة</title>
+<meta name="theme-color" content="#0a0a0b">
+<meta name="description" content="أرقام هواتف مميزة بأسعارها. للتواصل: 0100 23 1 1992">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='%23d4af37'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0b; --panel:#141416; --panel2:#191a1d;
+    --gold:#d4af37; --gold-soft:#e8c86a;
+    --text:#f4f1ea; --muted:#9a9386; --line:rgba(212,175,55,.22);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:rgba(212,175,55,.15)}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:'Cairo','Noto Kufi Arabic','Noto Sans Arabic','Droid Arabic Naskh',Tahoma,Arial,sans-serif;
+    font-size:16px; line-height:1.7; -webkit-text-size-adjust:100%; padding-bottom:24px;
+  }
+  .wrap{max-width:460px;margin:0 auto;padding:0 16px}
+
+  /* ===== الهيدر ===== */
+  header{padding:26px 0 18px;text-align:center;border-bottom:1px solid var(--line)}
+  .logo{display:inline-block;width:56px;height:56px;vertical-align:middle}
+  .brand{font-size:26px;font-weight:700;letter-spacing:.06em;color:var(--gold);margin:10px 0 2px;direction:ltr}
+  .tagline{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .callme{display:block;background:var(--gold);color:#151310;text-decoration:none;font-weight:700;
+    font-size:17px;border-radius:12px;padding:12px 14px;letter-spacing:.04em}
+  .callme .lbl{display:block;font-size:12px;font-weight:600;opacity:.72;letter-spacing:0}
+  .callme .num{direction:ltr;display:block;font-variant-numeric:tabular-nums}
+
+  /* ===== العناوين والرجوع ===== */
+  h2.sec{font-size:15px;font-weight:600;color:var(--muted);margin:24px 0 12px;text-align:center}
+  .topbar{margin:16px 0 0;text-align:right}
+  .back{display:inline-block;color:var(--gold-soft);text-decoration:none;font-size:14px;font-weight:600;
+    border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+  .back svg{width:14px;height:14px;vertical-align:-2px;margin-left:4px;
+    stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .count{color:var(--muted);font-size:13px;text-align:center;margin:-6px 0 14px}
+  .backbtn{display:block;text-align:center;margin:18px 0 0;padding:13px;border:1px solid var(--gold);
+    border-radius:12px;color:var(--gold-soft);text-decoration:none;font-weight:700;font-size:15px}
+
+  /* ===== اختيار الشركة ===== */
+  .pick{display:block;position:relative;background:var(--panel);border:1px solid var(--gold);
+    border-radius:16px;padding:20px 18px;margin:0 0 14px;text-decoration:none}
+  .pick .t{display:block;font-size:21px;font-weight:700;color:var(--gold-soft)}
+  .pick .c{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+  .note{color:var(--muted);font-size:13px;text-align:center;margin:16px 0 0}
+  .prow{padding:2px 0}
+  .prow .carrier{text-align:center;color:var(--muted);font-size:12.5px;margin:-2px 0 0}
+  .pdiv{height:1px;background:var(--line);margin:12px 0}
+  .prow + .price{margin-top:12px}
+  .empty{background:var(--panel);border:1px dashed var(--line);border-radius:16px;
+    padding:28px 18px;text-align:center;margin:0 0 14px}
+  .empty .big{display:block;color:var(--gold-soft);font-size:17px;font-weight:700;margin-bottom:8px}
+  .empty .small{display:block;color:var(--muted);font-size:13.5px;line-height:1.9}
+
+  /* ===== كارت الرقم ===== */
+  .grid{display:block}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+  .card .num{direction:ltr;text-align:center;font-size:23px;font-weight:700;color:var(--gold-soft);
+    letter-spacing:.04em;font-variant-numeric:tabular-nums;margin:0 0 4px}
+  .card .lbl{text-align:center;color:var(--muted);font-size:13.5px;margin:0 0 12px}
+  .price{display:block;text-align:center;background:var(--panel2);border:1px solid rgba(255,255,255,.05);
+    border-radius:12px;padding:9px 10px;margin:0 0 12px}
+  .price .v{color:var(--text);font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
+  .price .v small{font-size:12.5px;font-weight:600;color:var(--muted)}
+  .price .k{color:var(--muted);font-size:12px;display:block;margin-bottom:-2px}
+  .acts{display:table;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:8px 0;margin:0 -8px}
+  .acts a{display:table-cell;text-align:center;vertical-align:middle;text-decoration:none;
+    font-weight:700;font-size:15px;padding:12px 4px;border-radius:12px;width:50%}
+  .acts a svg{width:17px;height:17px;vertical-align:-3px;margin-left:6px}
+  .btn-call{background:var(--gold);color:#151310}
+  .btn-wa{background:transparent;color:var(--gold-soft);border:1px solid var(--gold)}
+  .btn-wa svg{fill:var(--gold-soft)}
+  .card.sold{opacity:.45}
+  .card.sold .acts{display:none}
+  .soldtag{display:block;text-align:center;color:var(--muted);font-size:13px;font-weight:700;
+    border:1px dashed var(--line);border-radius:12px;padding:9px}
+
+  /* ===== الفوتر ===== */
+  footer{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);text-align:center}
+  footer .fbrand{direction:ltr;color:var(--gold);font-weight:700;letter-spacing:.06em;font-size:17px;margin:0 0 4px}
+  footer .fnote{color:var(--muted);font-size:13px;margin:0 0 12px}
+  footer .frow{color:var(--text);font-size:16px;margin:0 0 8px;font-variant-numeric:tabular-nums}
+  footer .frow a{color:var(--gold-soft);text-decoration:none;direction:ltr;display:inline-block}
+  footer .frow .k{color:var(--muted);font-size:13px;margin-left:6px}
+  footer .fine{color:#6d675c;font-size:11.5px;margin:14px 0 0}
+
+  /* ===== التبويبات (CSS فقط، بدون جافاسكربت) ===== */
+  .tabsel{display:none}
+  .tabbar{font-size:0;line-height:0;margin:20px 0 0;text-align:right}
+  .tab{display:inline-block;width:48%;box-sizing:border-box;font-size:14px;font-weight:700;
+    line-height:1.4;text-align:center;padding:13px 6px;margin:0 0 8px;
+    border:1px solid var(--gold);border-radius:12px;color:var(--gold-soft);background:transparent;
+    cursor:pointer;-webkit-user-select:none;user-select:none}
+  .tabbar .tab:nth-child(even){margin-left:4%}
+  .hint{display:block;color:var(--muted);font-size:13.5px;line-height:1.6;text-align:center;margin:6px 0 4px}
+  .panel{display:none;margin:0}
+  .panel .count{display:block;text-align:center;color:var(--muted);font-size:13px;line-height:1.5;margin:4px 0 12px}
+
+  /* التبويب المختار */
+  #t-etisalat:checked ~ .tabbar .tab[for="t-etisalat"],
+  #t-vodafone:checked ~ .tabbar .tab[for="t-vodafone"],
+  #t-we:checked ~ .tabbar .tab[for="t-we"],
+  #t-twins:checked ~ .tabbar .tab[for="t-twins"]{background:var(--gold);color:#151310;border-color:var(--gold)}
+
+  /* الأقسام: واحد بس ظاهر */
+  #t-etisalat:checked ~ .panels #p-etisalat,
+  #t-vodafone:checked ~ .panels #p-vodafone,
+  #t-we:checked ~ .panels #p-we,
+  #t-twins:checked ~ .panels #p-twins{display:block}
+
+  /* السطر الترحيبي يختفي بعد أول اختيار */
+  #t-etisalat:checked ~ .hint,
+  #t-vodafone:checked ~ .hint,
+  #t-we:checked ~ .hint,
+  #t-twins:checked ~ .hint{display:none}
+
+  /* ===== تحصين النصوص: كل نص بلوك واضح بسطر مرتاح ===== */
+  .brand,.tagline,.callme,.callme .lbl,.callme .num,
+  .card .num,.card .lbl,.price,.price .k,.price .v,.prow .num,.prow .lbl,
+  .count,.hint,footer .fbrand,footer .fnote,footer .frow,footer .fine{display:block;line-height:1.5}
+  .card .num,.prow .num{line-height:1.45;padding:0 0 2px;letter-spacing:.03em;
+    overflow-wrap:break-word;word-wrap:break-word;white-space:normal}
+  .price .v{line-height:1.4}
+  .acts a{line-height:1.4}
+  .price.twin{padding:10px}
+  .price.twin .pline{display:block;line-height:1.7;text-align:center}
+  .price.twin .pline .k{display:inline;color:var(--muted);font-size:12.5px;margin:0 3px}
+  .price.twin .pline .v{display:inline;color:var(--text);font-weight:700;font-size:16px;
+    font-variant-numeric:tabular-nums;margin:0 3px}
+  .price.twin .pline.primary .v{font-size:19px}
+  .price.twin .pline .v small{font-size:12.5px;font-weight:600;color:var(--muted)}
+  .wrap{overflow-x:hidden}
+  svg{max-width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="#d4af37" stroke-width="2.5"/>
+      <path d="M20 46V18h5l14 19V18h5v28h-5L25 27v19z" fill="#d4af37"/>
+    </svg>
+    <div class="brand">NEXT NUMBER</div>
+    <p class="tagline">أرقام هواتف مميزة — اختر رقمك وتواصل معنا</p>
+    <a class="callme" href="tel:+201002311992">
+      <span class="lbl">اتصل بنا مباشرة</span>
+      <span class="num">0100 23 1 1992</span>
+    </a>
+  </header>
+
+
+<div class="tabswrap">
+  <input class="tabsel" type="radio" name="ntab" id="t-etisalat">
+  <input class="tabsel" type="radio" name="ntab" id="t-vodafone">
+  <input class="tabsel" type="radio" name="ntab" id="t-we">
+  <input class="tabsel" type="radio" name="ntab" id="t-twins">
+  <div class="tabbar" role="tablist">
+    <label class="tab" for="t-etisalat">اتصالات VIP</label>
+    <label class="tab" for="t-vodafone">فودافون VIP</label>
+    <label class="tab" for="t-we">WE VIP</label>
+    <label class="tab" for="t-twins">توينزات</label>
+  </div>
+  <p class="hint">اختر شركة من الأزرار فوق، وهتظهر أرقامها وأسعارها هنا.</p>
+  <div class="panels">
+
+<!-- =====================================================================
+     ================  بيانات الأرقام — عدّل من هنا فقط  ==================
+     =====================================================================
+     كل رقم في كارت لوحده. عشان تضيف رقم: انسخ أي <div class="card">...</div>
+     كاملة وغيّر الرقم والسعر بس. السعر من غير فواصل ومن غير كلمة جنيه.
+     عشان تنقل رقم من قسم لقسم: انقل الكارت كامل جوه <section class="panel">
+     بتاع الشركة الصح. متغيّرش أي حاجة تحت "نهاية البيانات".
+     ===================================================================== -->
+  <section class="panel" id="p-etisalat" aria-label="اتصالات VIP">
+    <p class="count">9 أرقام متاحة الآن</p>
+    <div class="card">
+      <div class="num">011.453.453.11</div>
+      <div class="lbl">اتصالات VIP</div>
+      <div class="price"><span class="k">السعر</span><span class="v">2,500 <small>ج.م</small></span></div>
+      <div class="acts"><a class="btn-call" href="tel:+201002311992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a><a class="btn-wa" href="https://wa.me/201002311992?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D8%B1%D9%82%D9%85%20011.453.453.11" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.23 8.23 0 0 1-1.26-4.33c0-4.54 3.7-8.24 8.24-8.24s8.23 3.7 8.23 8.24-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>واتساب</a></div>
+    </div>
+    <div class="card">
+      <div class="num">011.542.542.11</div>
+      <div class="lbl">اتصالات VIP</div>
+      <div class="price"><span class="k">السعر</span><span class="v">2,500 <small>ج.م</small></span></div>
+      <div class="acts"><a class="btn-call" href="tel:+201002311992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a><a class="btn-wa" href="https://wa.me/201002311992?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D8%B1%D9%82%D9%85%20011.542.542.11" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.23 8.23 0 0 1-1.26-4.33c0-4.54 3.7-8.24 8.24-8.24s8.23 3.7 8.23 8.24-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>واتساب</a></div>
+    </div>
+    <div class="card">
+      <div class="num">0111.85.86.888</div>
+      <div class="lbl">اتصالات VIP</div>
+      <div class="price"><span class="k">السعر</span><span class="v">15,000 <small>ج.م</small></span></div>
+      <div class="acts"><a class="btn-call" href="tel:+201002311992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a><a class="btn-wa" href="https://wa.me/201002311992?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D8%B1%D9%82%D9%85%200111.85.86.888" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.23 8.23 0 0 1-1.26-4.33c0-4.54 3.7-8.24 8.24-8.24s8.23 3.7 8.23 8.24-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>واتساب</a></div>
+    </div>
+    <div class="card">
+      <div class="num">011.590.590.11</div>
+      <div class="lbl">اتصالات VIP</div>
+      <div class="price"><span class="k">السعر</span><span class="v">16,000 <small>ج.م</small></span></div>
+      <div class="acts"><a class="btn-call" href="tel:+201002311992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a><a class="btn-wa" href="https://wa.me/201002311992?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D8%B1%D9%82%D9%85%20011.590.590.11" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.23 8.23 0 0 1-1.26-4.33c0-4.54 3.7-8.24 8.24-8.24s8.23 3.7 8.23 8.24-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>واتساب</a></div>
+    </div>
+    <div class="card">
+      <div class="num">011509.11509</div>
+      <div class="lbl">اتصالات VIP</div>
+      <div class="price"><span class="k">السعر</span><span class="v">17,000 <small>ج.م</small></span></div>
+      <div class="acts"><a class="btn-call" href="tel:+201002311992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a><a class="btn-wa" href="https://wa.me/201002311992?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D8%B1%D9%82%D9%85%20011509.11509" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.23 8.23 0 0 1-1.26-4.33c0-4.54 3.7-8.24 8.24-8.24s8.23 3.7 8.23 8.24-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>واتساب</a></div>
+    </div>
+    <div class="card">
+      <div class="num">01111011908</div>
+      <div class="lbl">اتصالات VIP</div>
+      <div class="price"><span class="k">السعر</span><span class="v">21,000 <small>ج.م</small></span></div>
+      <div class="acts"><a class="btn-call" href="tel:+201002311992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a><a class="btn-wa" href="https://wa.me/201002311992?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D8%B1%D9%82%D9%85%2001111011908" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.23 8.23 0 0 1-1.26-4.33c0-4.54 3.7-8.24 8.24-8.24s8.23 3.7 8.23 8.24-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>واتساب</a></div>
+    </div>
+    <div class="card">
+      <div class="num">011.2010.2013</div>
+      <div class="lbl">اتصالات VIP</div>
+      <div class="price"><span class="k">السعر</span><span class="v">25,000 <small>ج.م</small></span></div>
+      <div class="acts"><a class="btn-call" href="tel:+201002311992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a><a class="btn-wa" href="https://wa.me/201002311992?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D8%B1%D9%82%D9%85%20011.2010.2013" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.23 8.23 0 0 1-1.26-4.33c0-4.54 3.7-8.24 8.24-8.24s8.23 3.7 8.23 8.24-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>واتساب</a></div>
+    </div>
+    <div class="card">
+      <div class="num">01116.1116.26</div>
+      <div class="lbl">اتصالات VIP</div>
+      <div class="price"><span class="k">السعر</span><span class="v">50,000 <small>ج.م</small></span></div>
+      <div class="acts"><a class="btn-call" href="tel:+201002311992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a><a class="btn-wa" href="https://wa.me/201002311992?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D8%B1%D9%82%D9%85%2001116.1116.26" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.23 8.23 0 0 1-1.26-4.33c0-4.54 3.7-8.24 8.24-8.24s8.23 3.7 8.23 8.24-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>واتساب</a></div>
+    </div>
+    <div class="card">
+      <div class="num">01111661777</div>
+      <div class="lbl">اتصالات VIP</div>
+      <div class="price"><span class="k">السعر</span><span class="v">52,000 <small>ج.م</small></span></div>
+      <div class="acts"><a class="btn-call" href="tel:+201002311992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a><a class="btn-wa" href="https://wa.me/201002311992?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D8%B1%D9%82%D9%85%2001111661777" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.23 8.23 0 0 1-1.26-4.33c0-4.54 3.7-8.24 8.24-8.24s8.23 3.7 8.23 8.24-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>واتساب</a></div>
+    </div>
+  </section>
+  <section class="panel" id="p-vodafone" aria-label="فودافون VIP">
+    <p class="count">3 أرقام متاحة الآن</p>
+    <div class="card">
+      <div class="num">010.8043.8043</div>
+      <div class="lbl">فودافون VIP</div>
+      <div class="price"><span class="k">السعر</span><span class="v">5,500 <small>ج.م</small></span></div>
+      <div class="acts"><a class="btn-call" href="tel:+201002311992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a><a class="btn-wa" href="https://wa.me/201002311992?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D8%B1%D9%82%D9%85%20010.8043.8043" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.23 8.23 0 0 1-1.26-4.33c0-4.54 3.7-8.24 8.24-8.24s8.23 3.7 8.23 8.24-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>واتساب</a></div>
+    </div>
+    <div class="card">
+      <div class="num">010.40.407.407</div>
+      <div class="lbl">فودافون VIP</div>
+      <div class="price"><span class="k">السعر</span><span class="v">16,000 <small>ج.م</small></span></div>
+      <div class="acts"><a class="btn-call" href="tel:+201002311992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a><a class="btn-wa" href="https://wa.me/201002311992?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D8%B1%D9%82%D9%85%20010.40.407.407" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.23 8.23 0 0 1-1.26-4.33c0-4.54 3.7-8.24 8.24-8.24s8.23 3.7 8.23 8.24-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>واتساب</a></div>
+    </div>
+    <div class="card">
+      <div class="num">010.500.25.500</div>
+      <div class="lbl">فودافون VIP</div>
+      <div class="price"><span class="k">السعر</span><span class="v">47,000 <small>ج.م</small></span></div>
+      <div class="acts"><a class="btn-call" href="tel:+201002311992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a><a class="btn-wa" href="https://wa.me/201002311992?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D8%B1%D9%82%D9%85%20010.500.25.500" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.23 8.23 0 0 1-1.26-4.33c0-4.54 3.7-8.24 8.24-8.24s8.23 3.7 8.23 8.24-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>واتساب</a></div>
+    </div>
+  </section>
+  <section class="panel" id="p-we" aria-label="WE VIP">
+    <p class="count">5 أرقام متاحة الآن</p>
+    <div class="card">
+      <div class="num">0150.83.83.2.83</div>
+      <div class="lbl">WE VIP</div>
+      <div class="price"><span class="k">السعر</span><span class="v">2,500 <small>ج.م</small></span></div>
+      <div class="acts"><a class="btn-call" href="tel:+201002311992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a><a class="btn-wa" href="https://wa.me/201002311992?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D8%B1%D9%82%D9%85%200150.83.83.2.83" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.23 8.23 0 0 1-1.26-4.33c0-4.54 3.7-8.24 8.24-8.24s8.23 3.7 8.23 8.24-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>واتساب</a></div>
+    </div>
+    <div class="card">
+      <div class="prow"><div class="num">0150.86.86.3.86</div><div class="lbl">WE</div></div>
+      <div class="pdiv"></div>
+      <div class="prow"><div class="num">0150.86.86.4.86</div><div class="lbl">WE</div></div>
+      <div class="price twin">
+        <div class="pline primary"><span class="k">الرقمين معا</span> <span class="v">4,500 <small>ج.م</small></span></div>
+        <div class="pline"><span class="v">2,500 <small>ج.م</small></span> <span class="k">للرقم الواحد</span></div>
+      </div>
+      <div class="acts"><a class="btn-call" href="tel:+201002311992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a><a class="btn-wa" href="https://wa.me/201002311992?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%AA%D9%88%D9%8A%D9%86%D8%B2%200150.86.86.3.86%20%2B%200150.86.86.4.86" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.23 8.23 0 0 1-1.26-4.33c0-4.54 3.7-8.24 8.24-8.24s8.23 3.7 8.23 8.24-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>واتساب</a></div>
+    </div>
+    <div class="card">
+      <div class="num">015.51.516.516</div>
+      <div class="lbl">WE VIP</div>
+      <div class="price"><span class="k">السعر</span><span class="v">5,000 <small>ج.م</small></span></div>
+      <div class="acts"><a class="btn-call" href="tel:+201002311992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a><a class="btn-wa" href="https://wa.me/201002311992?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D8%B1%D9%82%D9%85%20015.51.516.516" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.23 8.23 0 0 1-1.26-4.33c0-4.54 3.7-8.24 8.24-8.24s8.23 3.7 8.23 8.24-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>واتساب</a></div>
+    </div>
+    <div class="card">
+      <div class="num">01555 888 7 88</div>
+      <div class="lbl">WE VIP</div>
+      <div class="price"><span class="k">السعر</span><span class="v">17,000 <small>ج.م</small></span></div>
+      <div class="acts"><a class="btn-call" href="tel:+201002311992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a><a class="btn-wa" href="https://wa.me/201002311992?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D8%B1%D9%82%D9%85%2001555%20888%207%2088" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.23 8.23 0 0 1-1.26-4.33c0-4.54 3.7-8.24 8.24-8.24s8.23 3.7 8.23 8.24-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>واتساب</a></div>
+    </div>
+  </section>
+  <section class="panel" id="p-twins" aria-label="توينزات">
+    <p class="count">توينزان معروضان</p>
+    <div class="card">
+      <div class="prow"><div class="num">0111 777 5 666</div><div class="lbl">اتصالات</div></div>
+      <div class="pdiv"></div>
+      <div class="prow"><div class="num">0155 777 5 666</div><div class="lbl">WE</div></div>
+      <div class="price"><span class="k">سعر التوينز — الاتنين مع بعض</span><span class="v">85,000 <small>ج.م</small></span></div>
+      <div class="acts"><a class="btn-call" href="tel:+201002311992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a><a class="btn-wa" href="https://wa.me/201002311992?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%AA%D9%88%D9%8A%D9%86%D8%B2%200111%20777%205%20666%20%2B%200155%20777%205%20666" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.23 8.23 0 0 1-1.26-4.33c0-4.54 3.7-8.24 8.24-8.24s8.23 3.7 8.23 8.24-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>واتساب</a></div>
+    </div>
+    <div class="card">
+      <div class="prow"><div class="num">0100 600 5100</div><div class="lbl">فودافون</div></div>
+      <div class="pdiv"></div>
+      <div class="prow"><div class="num">0120 600 5100</div><div class="lbl">أورنج</div></div>
+      <div class="price"><span class="k">سعر التوينز — الاتنين مع بعض</span><span class="v">115,000 <small>ج.م</small></span></div>
+      <div class="acts"><a class="btn-call" href="tel:+201002311992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a><a class="btn-wa" href="https://wa.me/201002311992?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%AA%D9%88%D9%8A%D9%86%D8%B2%200100%20600%205100%20%2B%200120%20600%205100" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.23 8.23 0 0 1-1.26-4.33c0-4.54 3.7-8.24 8.24-8.24s8.23 3.7 8.23 8.24-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>واتساب</a></div>
+    </div>
+  </section>
+
+<!-- ====================  نهاية البيانات  ==================== -->
+  </div>
+</div>
+
+  <footer>
+    <p class="fbrand">NEXT NUMBER</p>
+    <p class="fnote">للحجز والاستفسار عن أي رقم</p>
+    <p class="frow"><span class="k">اتصال</span><a href="tel:+201002311992">0100 23 1 1992</a></p>
+    <p class="frow"><span class="k">واتساب</span><a href="https://wa.me/201002311992">0100 23 1 1992</a></p>
+    <p class="fine">الأسعار بالجنيه المصري</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
